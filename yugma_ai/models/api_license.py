@@ -50,6 +50,13 @@ class ApiLicense(models.Model):
     # Notes
     notes = fields.Text(string='Internal Notes')
     
+    # Credit history
+    credit_history_ids = fields.One2many(
+        'yugma.credit.history',
+        'license_id',
+        string='Credit History',
+    )
+    
     @api.depends('partner_id', 'license_key', 'name')
     def _compute_display_name(self):
         for record in self:
@@ -72,7 +79,7 @@ class ApiLicense(models.Model):
         """Generate license key and sync to FastAPI on create"""
         for vals in vals_list:
             if not vals.get('license_key'):
-                vals['license_key'] = 'yug_' + secrets.token_hex(16)
+                vals['license_key'] = 'yugma_' + secrets.token_hex(24)
         
         records = super().create(vals_list)
         records._sync_to_fastapi()
@@ -421,7 +428,7 @@ class ApiLicense(models.Model):
         """Regenerate API key"""
         self.ensure_one()
         old_key = self.license_key
-        self.license_key = 'yug_' + secrets.token_hex(16)
+        self.license_key = 'yugma_' + secrets.token_hex(24)
         self._sync_to_fastapi()
         return {
             'type': 'ir.actions.client',

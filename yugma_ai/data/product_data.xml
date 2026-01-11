@@ -5,48 +5,100 @@
         <field name="name">API Credits</field>
     </record>
 
-    <record id="product_api_credits_100k" model="product.template">
-        <field name="name">API Credits - 100K Tokens</field>
+    <!-- Credit Package - 20 Credits ($20) -->
+    <record id="product_api_credits_20" model="product.template">
+        <field name="name">API Credits - 20 Credits</field>
         <field name="type">service</field>
-        <field name="list_price">499</field>
+        <field name="list_price">20</field>
         <field name="categ_id" ref="product_category_api_credits"/>
         <field name="sale_ok">True</field>
         <field name="purchase_ok">False</field>
-        <field name="description_sale">100,000 API tokens for Yugma AI. Use for chat completions, embeddings, and more.</field>
-        <field name="default_code">API-100K</field>
+        <field name="description_sale">20 API credits for Yugma AI. Perfect for trying out the service.</field>
+        <field name="default_code">CREDIT-20</field>
     </record>
 
-    <record id="product_api_credits_500k" model="product.template">
-        <field name="name">API Credits - 500K Tokens</field>
+    <!-- Credit Package - 50 Credits ($50) -->
+    <record id="product_api_credits_50" model="product.template">
+        <field name="name">API Credits - 50 Credits</field>
         <field name="type">service</field>
-        <field name="list_price">1999</field>
+        <field name="list_price">50</field>
         <field name="categ_id" ref="product_category_api_credits"/>
         <field name="sale_ok">True</field>
         <field name="purchase_ok">False</field>
-        <field name="description_sale">500,000 API tokens for Yugma AI. Best value for growing projects.</field>
-        <field name="default_code">API-500K</field>
+        <field name="description_sale">50 API credits for Yugma AI. Great for small projects.</field>
+        <field name="default_code">CREDIT-50</field>
     </record>
 
-    <record id="product_api_credits_1m" model="product.template">
-        <field name="name">API Credits - 1M Tokens</field>
+    <!-- Credit Package - 100 Credits ($100) -->
+    <record id="product_api_credits_100" model="product.template">
+        <field name="name">API Credits - 100 Credits</field>
         <field name="type">service</field>
-        <field name="list_price">3499</field>
+        <field name="list_price">100</field>
         <field name="categ_id" ref="product_category_api_credits"/>
         <field name="sale_ok">True</field>
         <field name="purchase_ok">False</field>
-        <field name="description_sale">1,000,000 API tokens for Yugma AI. Perfect for production applications.</field>
-        <field name="default_code">API-1M</field>
+        <field name="description_sale">100 API credits for Yugma AI. Ideal for growing projects.</field>
+        <field name="default_code">CREDIT-100</field>
     </record>
 
-    <record id="product_api_credits_5m" model="product.template">
-        <field name="name">API Credits - 5M Tokens</field>
+    <!-- Credit Package - 200 Credits ($200) -->
+    <record id="product_api_credits_200" model="product.template">
+        <field name="name">API Credits - 200 Credits</field>
         <field name="type">service</field>
-        <field name="list_price">14999</field>
+        <field name="list_price">200</field>
         <field name="categ_id" ref="product_category_api_credits"/>
         <field name="sale_ok">True</field>
         <field name="purchase_ok">False</field>
-        <field name="description_sale">5,000,000 API tokens for Yugma AI. Enterprise-grade package.</field>
-        <field name="default_code">API-5M</field>
+        <field name="description_sale">200 API credits for Yugma AI. Best for production applications.</field>
+        <field name="default_code">CREDIT-200</field>
+    </record>
+
+    <!-- Credit Package - 300 Credits ($300) -->
+    <record id="product_api_credits_300" model="product.template">
+        <field name="name">API Credits - 300 Credits</field>
+        <field name="type">service</field>
+        <field name="list_price">300</field>
+        <field name="categ_id" ref="product_category_api_credits"/>
+        <field name="sale_ok">True</field>
+        <field name="purchase_ok">False</field>
+        <field name="description_sale">300 API credits for Yugma AI. Excellent value for scaling apps.</field>
+        <field name="default_code">CREDIT-300</field>
+    </record>
+
+    <!-- Credit Package - 400 Credits ($400) -->
+    <record id="product_api_credits_400" model="product.template">
+        <field name="name">API Credits - 400 Credits</field>
+        <field name="type">service</field>
+        <field name="list_price">400</field>
+        <field name="categ_id" ref="product_category_api_credits"/>
+        <field name="sale_ok">True</field>
+        <field name="purchase_ok">False</field>
+        <field name="description_sale">400 API credits for Yugma AI. For high-volume applications.</field>
+        <field name="default_code">CREDIT-400</field>
+    </record>
+
+    <!-- Credit Package - 500 Credits ($500) -->
+    <record id="product_api_credits_500" model="product.template">
+        <field name="name">API Credits - 500 Credits</field>
+        <field name="type">service</field>
+        <field name="list_price">500</field>
+        <field name="categ_id" ref="product_category_api_credits"/>
+        <field name="sale_ok">True</field>
+        <field name="purchase_ok">False</field>
+        <field name="description_sale">500 API credits for Yugma AI. Professional package.</field>
+        <field name="default_code">CREDIT-500</field>
+    </record>
+
+    <!-- Credit Package - 1000 Credits ($1000) -->
+    <record id="product_api_credits_1000" model="product.template">
+        <field name="name">API Credits - 1000 Credits</field>
+        <field name="type">service</field>
+        <field name="list_price">1000</field>
+        <field name="categ_id" ref="product_category_api_credits"/>
+        <field name="sale_ok">True</field>
+        <field name="purchase_ok">False</field>
+        <field name="description_sale">1000 API credits for Yugma AI. Enterprise-grade package.</field>
+        <field name="default_code">CREDIT-1000</field>
     </record>
 
     <!-- System Parameters -->

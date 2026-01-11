@@ -8,3 +8,5 @@ access_api_usage_summary_admin,yugma.api.usage.summary.admin,model_yugma_api_usa
 access_api_license_wizard,yugma.api.license.wizard,model_yugma_api_license_add_credits_wizard,base.group_system,1,1,1,1
 access_gateway_settings_admin,yugma.gateway.settings.admin,model_yugma_gateway_settings,base.group_system,1,1,1,1
 access_gateway_model_admin,yugma.gateway.model.admin,model_yugma_gateway_model,base.group_system,1,1,1,1
+access_credit_history_user,yugma.credit.history.user,model_yugma_credit_history,base.group_user,1,0,0,0
+access_credit_history_admin,yugma.credit.history.admin,model_yugma_credit_history,base.group_system,1,1,1,1

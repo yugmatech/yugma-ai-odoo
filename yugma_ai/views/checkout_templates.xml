@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Extend cart page to show API license selector -->
+    <template id="cart_license_selector" inherit_id="website_sale.cart" priority="50">
+        <xpath expr="//div[@id='oe_structure_website_sale_cart_1']" position="before">
+            <t t-if="has_credit_products">
+                <div class="card mt-3 border-success">
+                    <div class="card-header bg-success text-white">
+                        <h6 class="mb-0"><i class="fa fa-key"></i> Select API Key for Credits</h6>
+                    </div>
+                    <div class="card-body">
+                        <t t-if="api_licenses">
+                            <form action="/shop/cart/set_license" method="POST" class="mb-2">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                <div class="input-group">
+                                    <select name="license_id" class="form-select">
+                                        <option value="">-- Select API Key --</option>
+                                        <t t-foreach="api_licenses" t-as="license">
+                                            <option t-att-value="license.id" 
+                                                    t-att-selected="selected_license_id == license.id">
+                                                <t t-esc="license.name"/> 
+                                                (<t t-esc="'{:.2f}'.format(license.credit_balance)"/> credits)
+                                            </option>
+                                        </t>
+                                    </select>
+                                    <button type="submit" class="btn btn-success">Set Key</button>
+                                </div>
+                            </form>
+                            <p class="text-muted small mb-0">
+                                <i class="fa fa-info-circle"></i> 
+                                Credits will be added to this API key after payment.
+                            </p>
+                        </t>
+                        <t t-else="">
+                            <p class="text-muted mb-2">You don't have any API keys yet.</p>
+                            <form action="/shop/cart/create_license" method="POST">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                <div class="input-group">
+                                    <input type="text" name="key_name" class="form-control" 
+                                           placeholder="Enter a name for your API key" required="required"/>
+                                    <button type="submit" class="btn btn-success">
+                                        <i class="fa fa-plus"></i> Create API Key
+                                    </button>
+                                </div>
+                            </form>
+                        </t>
+                        
+                        <!-- Show selected license info -->
+                        <t t-if="selected_license_id">
+                            <div class="alert alert-success mt-3 mb-0">
+                                <i class="fa fa-check-circle"></i>
+                                <strong>API Key Selected:</strong>
+                                <t t-foreach="api_licenses" t-as="lic">
+                                    <t t-if="lic.id == selected_license_id">
+                                        <t t-esc="lic.name"/>
+                                    </t>
+                                </t>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </t>
+        </xpath>
+    </template>
+</odoo>

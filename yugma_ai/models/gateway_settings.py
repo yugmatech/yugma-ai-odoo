@@ -142,6 +142,11 @@ class GatewaySettings(models.Model):
         except requests.RequestException as e:
             raise UserError(f"Connection error: {str(e)}")
     
+    def action_fetch_models(self):
+        """Fetch models from FastAPI"""
+        self.ensure_one()
+        return self.env['yugma.gateway.model'].action_sync_from_fastapi()
+    
     @api.model
     def get_or_create_settings(self):
         """Get existing settings record or create one"""

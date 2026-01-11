@@ -125,3 +125,72 @@ class YugmaAIPortal(CustomerPortal):
             return {'error': 'License not found'}
         
         return {'key': license.license_key}
+    
+    @http.route('/my/api/generate-key', type='http', auth='user', website=True, methods=['POST'])
+    def portal_generate_api_key(self, key_name=None, **kw):
+        """Generate a new API key for the logged-in user"""
+        partner = request.env.user.partner_id
+        
+        if not key_name:
+            key_name = 'API Key'
+        
+        # Create new license for the user
+        License = request.env['yugma.api.license'].sudo()
+        new_license = License.create({
+            'partner_id': partner.id,
+            'name': key_name,
+            'is_active': True,
+            'credit_balance': 0,  # Start with 0 credits
+            'max_requests_per_minute': 10,
+            'max_requests_per_day': 1000,
+        })
+        
+        # Redirect to the new license detail page
+        return request.redirect(f'/my/api/license/{new_license.id}')
+
+    @http.route('/my/api/license/<int:license_id>/disable', type='http', auth='user', website=True, methods=['POST'])
+    def portal_disable_api_key(self, license_id, **kw):
+        """Disable an API key"""
+        partner = request.env.user.partner_id
+        license = request.env['yugma.api.license'].sudo().search([
+            ('id', '=', license_id),
+            ('partner_id', '=', partner.id)
+        ], limit=1)
+        
+        if license:
+            license.write({'is_active': False})
+        
+        return request.redirect(f'/my/api/license/{license_id}')
+
+    @http.route('/my/api/license/<int:license_id>/enable', type='http', auth='user', website=True, methods=['POST'])
+    def portal_enable_api_key(self, license_id, **kw):
+        """Enable an API key"""
+        partner = request.env.user.partner_id
+        license = request.env['yugma.api.license'].sudo().search([
+            ('id', '=', license_id),
+            ('partner_id', '=', partner.id)
+        ], limit=1)
+        
+        if license:
+            license.write({'is_active': True})
+        
+        return request.redirect(f'/my/api/license/{license_id}')
+
+    @http.route('/my/api/license/<int:license_id>/delete', type='http', auth='user', website=True, methods=['POST'])
+    def portal_delete_api_key(self, license_id, **kw):
+        """Delete an API key (only if credit balance is zero)"""
+        partner = request.env.user.partner_id
+        license = request.env['yugma.api.license'].sudo().search([
+            ('id', '=', license_id),
+            ('partner_id', '=', partner.id)
+        ], limit=1)
+        
+        if license:
+            # Only allow deletion if credit balance is zero
+            if license.credit_balance <= 0:
+                license.unlink()
+                return request.redirect('/my/api')
+        
+        # If not deleted, redirect back to the license page
+        return request.redirect(f'/my/api/license/{license_id}')
+

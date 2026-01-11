@@ -9,6 +9,7 @@
                 <header>
                     <button name="action_fetch_settings" type="object" string="Fetch from FastAPI" class="btn-primary"/>
                     <button name="action_save_settings" type="object" string="Save to FastAPI" class="btn-success"/>
+                    <button name="action_fetch_models" type="object" string="Fetch Models" class="btn-secondary"/>
                 </header>
                 <sheet>
                     <div class="oe_title">

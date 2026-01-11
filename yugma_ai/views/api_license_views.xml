@@ -76,6 +76,20 @@
                     </group>
                     </group>
                     <notebook>
+                        <page string="Credit History">
+                            <field name="credit_history_ids" readonly="1">
+                                <list>
+                                    <field name="create_date" string="Date"/>
+                                    <field name="credits_added"/>
+                                    <field name="balance_before"/>
+                                    <field name="balance_after"/>
+                                    <field name="source"/>
+                                    <field name="sale_order_id"/>
+                                    <field name="invoice_id"/>
+                                    <field name="notes"/>
+                                </list>
+                            </field>
+                        </page>
                         <page string="Notes">
                             <field name="notes"/>
                         </page>
@@ -215,4 +229,23 @@
             </form>
         </field>
     </record>
+    <!-- Menu Items (after actions are defined) -->
+    <menuitem id="menu_api_licenses" 
+              name="API Licenses" 
+              parent="menu_yugma_ai_root"
+              action="action_api_license"
+              sequence="10"/>
+
+    <menuitem id="menu_usage_summary" 
+              name="Usage Summary" 
+              parent="menu_yugma_ai_root"
+              action="action_usage_summary"
+              sequence="20"/>
+
+    <menuitem id="menu_usage_logs" 
+              name="Usage Logs" 
+              parent="menu_yugma_ai_root"
+              action="action_usage_logs"
+              sequence="25"/>
+
 </odoo>

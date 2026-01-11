@@ -25,11 +25,13 @@
     'data': [
         'security/ir.model.access.csv',
         'data/product_data.xml',
+        'views/menu_views.xml',
         'views/api_license_views.xml',
         'views/gateway_views.xml',
+        'views/sale_views.xml',
         'views/portal_templates.xml',
+        'views/checkout_templates.xml',
         'views/website_templates.xml',
-        'views/menu_views.xml',
     ],
     'assets': {
         'web.assets_frontend': [
