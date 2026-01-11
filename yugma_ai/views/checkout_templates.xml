@@ -4,9 +4,16 @@
     <template id="cart_license_selector" inherit_id="website_sale.cart" priority="50">
         <xpath expr="//div[@id='oe_structure_website_sale_cart_1']" position="before">
             <t t-if="has_credit_products">
-                <div class="card mt-3 border-success">
-                    <div class="card-header bg-success text-white">
-                        <h6 class="mb-0"><i class="fa fa-key"></i> Select API Key for Credits</h6>
+                <!-- Error Alert -->
+                <t t-if="api_key_error">
+                    <div class="alert alert-danger">
+                        <i class="fa fa-exclamation-triangle"></i>
+                        <strong>API Key Required!</strong> Please select an API key below before proceeding to checkout.
+                    </div>
+                </t>
+                <div t-attf-class="card mt-3 #{api_key_error and 'border-danger border-2' or (selected_license_id and 'border-success' or 'border-warning')}">
+                    <div t-attf-class="card-header text-white #{api_key_error and 'bg-danger' or (selected_license_id and 'bg-success' or 'bg-warning')}">
+                        <h6 class="mb-0"><i class="fa fa-key"></i> Select API Key for Credits <t t-if="not selected_license_id">(Required)</t></h6>
                     </div>
                     <div class="card-body">
                         <t t-if="api_licenses">

@@ -78,6 +78,57 @@ class YugmaWebsiteSale(WebsiteSale):
         
         return request.redirect('/shop/cart')
 
+    def _is_credit_product(self, product):
+        """Check if a product is a credit product"""
+        if product and product.default_code:
+            return product.default_code.startswith('CREDIT-')
+        return False
+
+    def _cart_has_credit_products(self, order):
+        """Check if cart has credit products"""
+        if not order:
+            return False
+        for line in order.order_line:
+            if self._is_credit_product(line.product_id):
+                return True
+        return False
+
+    @http.route()
+    def cart_update_json(self, product_id, line_id=None, add_qty=None, set_qty=None, **kw):
+        """Override cart update to limit credit products to qty 1"""
+        product = request.env['product.product'].browse(product_id)
+        
+        # For credit products, limit quantity to 1
+        if self._is_credit_product(product):
+            if add_qty is not None and add_qty > 1:
+                add_qty = 1
+            if set_qty is not None and set_qty > 1:
+                set_qty = 1
+            
+            # Check if already in cart - prevent adding more
+            order = request.cart
+            if order:
+                for line in order.order_line:
+                    if line.product_id.id == product_id:
+                        # Already in cart, don't add more
+                        if add_qty:
+                            set_qty = 1
+                            add_qty = None
+        
+        return super().cart_update_json(product_id, line_id=line_id, add_qty=add_qty, set_qty=set_qty, **kw)
+
+    @http.route()
+    def shop_checkout(self, try_skip_step=None, **query_params):
+        """Override checkout to require API key selection for credit orders"""
+        order = request.cart
+        
+        if order and self._cart_has_credit_products(order):
+            if not order.api_license_id:
+                # Redirect back to cart with error message
+                return request.redirect('/shop/cart?error=api_key_required')
+        
+        return super().shop_checkout(try_skip_step=try_skip_step, **query_params)
+
 
 class YugmaCart(Cart):
     """Extend Cart controller to auto-set API license from session"""
@@ -126,5 +177,9 @@ class YugmaCart(Cart):
                 values['api_licenses'] = licenses
                 values['has_credit_products'] = has_credit_products
                 values['selected_license_id'] = order_sudo.api_license_id.id if order_sudo.api_license_id else False
+                
+                # Check for error message
+                if request.httprequest.args.get('error') == 'api_key_required':
+                    values['api_key_error'] = True
         
         return values
