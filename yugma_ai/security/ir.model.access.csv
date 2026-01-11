@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_api_license_user,yugma.api.license.user,model_yugma_api_license,base.group_user,1,0,0,0
+access_api_license_admin,yugma.api.license.admin,model_yugma_api_license,base.group_system,1,1,1,1
+access_api_usage_user,yugma.api.usage.user,model_yugma_api_usage,base.group_user,1,0,0,0
+access_api_usage_admin,yugma.api.usage.admin,model_yugma_api_usage,base.group_system,1,1,1,1
+access_api_usage_summary_user,yugma.api.usage.summary.user,model_yugma_api_usage_summary,base.group_user,1,0,0,0
+access_api_usage_summary_admin,yugma.api.usage.summary.admin,model_yugma_api_usage_summary,base.group_system,1,1,1,1
+access_api_license_wizard,yugma.api.license.wizard,model_yugma_api_license_add_credits_wizard,base.group_system,1,1,1,1
+access_gateway_settings_admin,yugma.gateway.settings.admin,model_yugma_gateway_settings,base.group_system,1,1,1,1
+access_gateway_model_admin,yugma.gateway.model.admin,model_yugma_gateway_model,base.group_system,1,1,1,1

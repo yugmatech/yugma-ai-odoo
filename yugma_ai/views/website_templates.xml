@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Website Homepage Snippet or Page -->
+    <template id="website_api_landing" name="API Landing Page">
+        <t t-call="website.layout">
+            <div class="container py-5">
+                <div class="text-center mb-5">
+                    <h1 class="display-4">Yugma AI API</h1>
+                    <p class="lead">Access powerful AI models through our simple API</p>
+                </div>
+
+                <div class="row g-4 mb-5">
+                    <div class="col-md-4">
+                        <div class="card h-100 text-center">
+                            <div class="card-body">
+                                <i class="fa fa-bolt fa-3x text-primary mb-3"></i>
+                                <h4>Fast</h4>
+                                <p>Sub-second response times with global CDN</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100 text-center">
+                            <div class="card-body">
+                                <i class="fa fa-lock fa-3x text-success mb-3"></i>
+                                <h4>Secure</h4>
+                                <p>Enterprise-grade security and encryption</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100 text-center">
+                            <div class="card-body">
+                                <i class="fa fa-dollar fa-3x text-warning mb-3"></i>
+                                <h4>Affordable</h4>
+                                <p>Pay only for what you use</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <a href="/shop" class="btn btn-primary btn-lg">Get Started</a>
+                    <a href="/my/api" class="btn btn-outline-primary btn-lg">View Dashboard</a>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

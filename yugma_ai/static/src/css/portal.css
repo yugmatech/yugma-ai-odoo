@@ -1,0 +1,48 @@
+/* Yugma AI Portal Styles */
+
+.o_portal_api_dashboard .card {
+    border: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.o_portal_api_dashboard .card-header {
+    background: transparent;
+    border-bottom: 1px solid #eee;
+}
+
+.api-key-display {
+    font-size: 0.9rem;
+    background: #f8f9fa;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+}
+
+/* Stats Cards */
+.o_portal_api_dashboard .bg-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+}
+
+.o_portal_api_dashboard .bg-success {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%) !important;
+}
+
+.o_portal_api_dashboard .bg-info {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%) !important;
+}
+
+/* Code blocks */
+.o_portal_api_dashboard pre {
+    font-size: 0.875rem;
+}
+
+/* License detail */
+.o_portal_api_license_detail .card {
+    border: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.o_portal_api_license_detail #apiKeyDisplay {
+    font-family: 'Courier New', monospace;
+    font-size: 0.875rem;
+    word-break: break-all;
+}

@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Gateway Settings Form View -->
+    <record id="view_gateway_settings_form" model="ir.ui.view">
+        <field name="name">yugma.gateway.settings.form</field>
+        <field name="model">yugma.gateway.settings</field>
+        <field name="arch" type="xml">
+            <form string="Gateway Settings">
+                <header>
+                    <button name="action_fetch_settings" type="object" string="Fetch from FastAPI" class="btn-primary"/>
+                    <button name="action_save_settings" type="object" string="Save to FastAPI" class="btn-success"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>AI Gateway Settings</h1>
+                    </div>
+                    <group>
+                        <group string="API Keys">
+                            <field name="gemini_api_key" password="True"/>
+                            <field name="openai_api_key" password="True"/>
+                        </group>
+                        <group string="Pricing (per 1M tokens)">
+                            <field name="sell_price_input_per_1m"/>
+                            <field name="sell_price_output_per_1m"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Rate Limits">
+                            <field name="global_max_requests_per_minute"/>
+                            <field name="global_max_requests_per_day"/>
+                            <field name="global_max_tokens_per_day"/>
+                        </group>
+                        <group string="Sync Status">
+                            <field name="last_sync" readonly="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Gateway Settings Server Action (singleton pattern) -->
+    <record id="action_gateway_settings_server" model="ir.actions.server">
+        <field name="name">Gateway Settings</field>
+        <field name="model_id" ref="model_yugma_gateway_settings"/>
+        <field name="state">code</field>
+        <field name="code">
+settings = env['yugma.gateway.settings'].search([], limit=1)
+if not settings:
+    settings = env['yugma.gateway.settings'].create({})
+action = {
+    'type': 'ir.actions.act_window',
+    'res_model': 'yugma.gateway.settings',
+    'view_mode': 'form',
+    'res_id': settings.id,
+    'target': 'current',
+}
+        </field>
+    </record>
+
+    <!-- Gateway Model Tree View -->
+    <record id="view_gateway_model_tree" model="ir.ui.view">
+        <field name="name">yugma.gateway.model.tree</field>
+        <field name="model">yugma.gateway.model</field>
+        <field name="arch" type="xml">
+            <list string="AI Models">
+                <header>
+                    <button name="action_sync_from_fastapi" type="object" string="Sync from FastAPI" class="btn-primary"/>
+                </header>
+                <field name="name"/>
+                <field name="gemini_model"/>
+                <field name="openai_model"/>
+                <field name="input_credits_per_1m"/>
+                <field name="output_credits_per_1m"/>
+                <field name="cost_input_per_1m" optional="hide"/>
+                <field name="cost_output_per_1m" optional="hide"/>
+                <field name="is_active"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Gateway Model Form View -->
+    <record id="view_gateway_model_form" model="ir.ui.view">
+        <field name="name">yugma.gateway.model.form</field>
+        <field name="model">yugma.gateway.model</field>
+        <field name="arch" type="xml">
+            <form string="AI Model">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" string="Model Name" required="1" placeholder="e.g. yugma-ai"/>
+                        </group>
+                        <group>
+                            <field name="is_active"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Backend Configuration">
+                            <field name="gemini_model"/>
+                            <field name="openai_model"/>
+                        </group>
+                        <group string="Customer Pricing (Credits/1M)">
+                            <field name="input_credits_per_1m"/>
+                            <field name="output_credits_per_1m"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Your Cost ($/1M)">
+                            <field name="cost_input_per_1m"/>
+                            <field name="cost_output_per_1m"/>
+                        </group>
+                        <group string="Sync Info">
+                            <field name="fastapi_model_id" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Sync Models Server Action -->
+    <record id="action_sync_models_from_fastapi" model="ir.actions.server">
+        <field name="name">Sync Models from FastAPI</field>
+        <field name="model_id" ref="model_yugma_gateway_model"/>
+        <field name="binding_model_id" ref="model_yugma_gateway_model"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">
+action = env['yugma.gateway.model'].action_sync_from_fastapi()
+        </field>
+    </record>
+
+    <!-- Gateway Model Action -->
+    <record id="action_gateway_models" model="ir.actions.act_window">
+        <field name="name">AI Models</field>
+        <field name="res_model">yugma.gateway.model</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No AI models configured
+            </p>
+            <p>
+                Click "New" to create a model or use Action → "Sync Models from FastAPI" to sync existing models.
+            </p>
+        </field>
+    </record>
+
+    <!-- AI Gateway Settings - moved under Yugma AI -->
+    <menuitem id="menu_gateway_settings" 
+              name="AI Gateway Settings" 
+              parent="menu_yugma_ai_root"
+              action="action_gateway_settings_server"
+              sequence="90"/>
+
+    <!-- AI Models - moved under Yugma AI -->
+    <menuitem id="menu_gateway_models" 
+              name="AI Models" 
+              parent="menu_yugma_ai_root"
+              action="action_gateway_models"
+              sequence="95"/>
+
+</odoo>

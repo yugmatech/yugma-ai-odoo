@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- API Credit Products -->
+    <record id="product_category_api_credits" model="product.category">
+        <field name="name">API Credits</field>
+    </record>
+
+    <record id="product_api_credits_100k" model="product.template">
+        <field name="name">API Credits - 100K Tokens</field>
+        <field name="type">service</field>
+        <field name="list_price">499</field>
+        <field name="categ_id" ref="product_category_api_credits"/>
+        <field name="sale_ok">True</field>
+        <field name="purchase_ok">False</field>
+        <field name="description_sale">100,000 API tokens for Yugma AI. Use for chat completions, embeddings, and more.</field>
+        <field name="default_code">API-100K</field>
+    </record>
+
+    <record id="product_api_credits_500k" model="product.template">
+        <field name="name">API Credits - 500K Tokens</field>
+        <field name="type">service</field>
+        <field name="list_price">1999</field>
+        <field name="categ_id" ref="product_category_api_credits"/>
+        <field name="sale_ok">True</field>
+        <field name="purchase_ok">False</field>
+        <field name="description_sale">500,000 API tokens for Yugma AI. Best value for growing projects.</field>
+        <field name="default_code">API-500K</field>
+    </record>
+
+    <record id="product_api_credits_1m" model="product.template">
+        <field name="name">API Credits - 1M Tokens</field>
+        <field name="type">service</field>
+        <field name="list_price">3499</field>
+        <field name="categ_id" ref="product_category_api_credits"/>
+        <field name="sale_ok">True</field>
+        <field name="purchase_ok">False</field>
+        <field name="description_sale">1,000,000 API tokens for Yugma AI. Perfect for production applications.</field>
+        <field name="default_code">API-1M</field>
+    </record>
+
+    <record id="product_api_credits_5m" model="product.template">
+        <field name="name">API Credits - 5M Tokens</field>
+        <field name="type">service</field>
+        <field name="list_price">14999</field>
+        <field name="categ_id" ref="product_category_api_credits"/>
+        <field name="sale_ok">True</field>
+        <field name="purchase_ok">False</field>
+        <field name="description_sale">5,000,000 API tokens for Yugma AI. Enterprise-grade package.</field>
+        <field name="default_code">API-5M</field>
+    </record>
+
+    <!-- System Parameters -->
+    <record id="config_fastapi_url" model="ir.config_parameter">
+        <field name="key">yugma_ai.fastapi_url</field>
+        <field name="value">http://127.0.0.1:8100</field>
+    </record>
+
+    <record id="config_fastapi_admin_key" model="ir.config_parameter">
+        <field name="key">yugma_ai.fastapi_admin_key</field>
+        <field name="value">84fc524e8b90143fe6f783373e4607d8009b475e18788247c57067b25dbcd0de</field>
+    </record>
+
+    <record id="config_webhook_secret" model="ir.config_parameter">
+        <field name="key">yugma_ai.webhook_secret</field>
+        <field name="value">adf0ec7a5750a02cebb5fbf67781d8471aaae31bf72bfea240e5e4233075c5df</field>
+    </record>
+</odoo>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Menu Items -->
+    <menuitem id="menu_yugma_ai_root" 
+              name="Yugma AI" 
+              sequence="50"
+              web_icon="odoo_yugma_ai_website,static/description/icon.png"/>
+
+    <menuitem id="menu_api_licenses" 
+              name="API Licenses" 
+              parent="menu_yugma_ai_root"
+              action="action_api_license"
+              sequence="10"/>
+
+    <!-- API Gateway Admin (opens in new tab via SSO) -->
+    <record id="action_api_gateway_admin" model="ir.actions.act_url">
+        <field name="name">API Gateway Admin</field>
+        <field name="url">/yugma_ai/sso/fastapi_admin</field>
+        <field name="target">new</field>
+    </record>
+    
+    <menuitem id="menu_api_gateway" 
+              name="API Gateway" 
+              parent="menu_yugma_ai_root"
+              action="action_api_gateway_admin"
+              sequence="15"/>
+
+    <menuitem id="menu_usage_summary" 
+              name="Usage Summary" 
+              parent="menu_yugma_ai_root"
+              action="action_usage_summary"
+              sequence="20"/>
+
+    <menuitem id="menu_usage_logs" 
+              name="Usage Logs" 
+              parent="menu_yugma_ai_root"
+              action="action_usage_logs"
+              sequence="25"/>
+
+    <menuitem id="menu_configuration" 
+              name="Configuration" 
+              parent="menu_yugma_ai_root"
+              sequence="100"/>
+</odoo>

@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Portal Home Extension -->
+    <template id="portal_my_home_api" name="Show API Dashboard" 
+              inherit_id="portal.portal_my_home" priority="30">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="icon" t-value="'fa fa-code'"/>
+                <t t-set="title">API Dashboard</t>
+                <t t-set="text">Manage your API keys and view usage</t>
+                <t t-set="url" t-value="'/my/api'"/>
+                <t t-set="placeholder_count" t-value="'api_license_count'"/>
+            </t>
+        </xpath>
+    </template>
+
+    <!-- API Dashboard Page -->
+    <template id="portal_my_api_dashboard" name="API Dashboard">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">API Dashboard</t>
+            </t>
+            
+            <div class="o_portal_api_dashboard">
+                <!-- Stats Cards -->
+                <div class="row mb-4">
+                    <div class="col-lg-4 col-md-6 mb-3">
+                        <div class="card bg-primary text-white h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">Total Credits</h5>
+                                <h2><t t-esc="'{:,.2f}'.format(total_credits)"/> credits</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 mb-3">
+                        <div class="card bg-success text-white h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">Total Requests</h5>
+                                <h2><t t-esc="'{:,}'.format(total_requests)"/></h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 mb-3">
+                        <div class="card bg-info text-white h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">Active Licenses</h5>
+                                <h2><t t-esc="len([l for l in licenses if l.is_active])"/></h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- API Quick Start -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0">🚀 Quick Start</h5>
+                    </div>
+                    <div class="card-body">
+                        <pre class="bg-dark text-light p-3 rounded"><code>curl -X POST https://ai.yugmatech.com/api/v1/chat/completions \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "yugma-ai", "messages": [{"role": "user", "content": "Hello"}]}'</code></pre>
+                    </div>
+                </div>
+
+                <!-- Licenses Table -->
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Your API Keys</h5>
+                        <a href="/shop" class="btn btn-primary btn-sm">
+                            <i class="fa fa-plus"></i> Get More Credits
+                        </a>
+                    </div>
+                    <div class="card-body p-0">
+                        <t t-if="licenses">
+                            <table class="table table-hover mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>API Key</th>
+                                        <th>Credits</th>
+                                        <th>Requests</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="licenses" t-as="license">
+                                        <tr>
+                                            <td><strong><t t-esc="license.name"/></strong></td>
+                                            <td>
+                                                <code class="api-key-display">
+                                                    <t t-esc="license.license_key[:16]"/>...
+                                                </code>
+                                            </td>
+                                            <td>
+                                                <span class="badge bg-primary">
+                                                    <t t-esc="'{:,.2f}'.format(license.credit_balance)"/> credits
+                                                </span>
+                                            </td>
+                                            <td><t t-esc="'{:,}'.format(license.total_requests)"/></td>
+                                            <td>
+                                                <t t-if="license.is_active">
+                                                    <span class="badge bg-success">Active</span>
+                                                </t>
+                                                <t t-else="">
+                                                    <span class="badge bg-danger">Inactive</span>
+                                                </t>
+                                            </td>
+                                            <td>
+                                                <a t-attf-href="/my/api/license/#{license.id}" 
+                                                   class="btn btn-sm btn-outline-primary">
+                                                    View Details
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </t>
+                        <t t-else="">
+                            <div class="p-5 text-center text-muted">
+                                <i class="fa fa-key fa-3x mb-3"></i>
+                                <p>No API keys yet. Purchase credits to get started!</p>
+                                <a href="/shop" class="btn btn-primary">Browse API Packages</a>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- License Detail Page -->
+    <template id="portal_api_license_detail" name="API License Detail">
+        <t t-call="portal.portal_layout">
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">License Details</t>
+            </t>
+            
+            <div class="o_portal_api_license_detail">
+                <!-- License Info -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0">API Key</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex align-items-center gap-3">
+                            <code class="flex-grow-1 bg-light p-3 rounded" id="apiKeyDisplay">
+                                <t t-esc="license.license_key"/>
+                            </code>
+                            <button class="btn btn-outline-primary" onclick="copyApiKey()">
+                                <i class="fa fa-copy"></i> Copy
+                            </button>
+                        </div>
+                        <p class="text-muted mt-2 mb-0">
+                            <i class="fa fa-warning text-warning"></i>
+                            Keep this key secret. Do not share it publicly.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Stats (Real-time from FastAPI) -->
+                <div class="row mb-4">
+                    <div class="col-md-4">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h6 class="text-muted">Credit Balance</h6>
+                                <h3 class="text-primary">
+                                    <t t-esc="'{:,.2f}'.format(fastapi_stats.get('credit_balance', 0))"/>
+                                </h3>
+                                <small>credits remaining</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h6 class="text-muted">Total Requests</h6>
+                                <h3 class="text-success">
+                                    <t t-esc="'{:,}'.format(fastapi_stats.get('total_requests', 0))"/>
+                                </h3>
+                                <small>API calls made</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h6 class="text-muted">Status</h6>
+                                <h3>
+                                    <t t-if="license.is_active">
+                                        <span class="text-success">Active</span>
+                                    </t>
+                                    <t t-else="">
+                                        <span class="text-danger">Inactive</span>
+                                    </t>
+                                </h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Per-Request Usage Logs -->
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Usage Logs (Per Request)</h5>
+                    </div>
+                    <div class="card-body">
+                        <t t-if="usage_logs">
+                            <div class="table-responsive">
+                                <table class="table table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th>Timestamp</th>
+                                            <th>Model</th>
+                                            <th class="text-end">Input</th>
+                                            <th class="text-end">Output</th>
+                                            <th class="text-end">Total Tokens</th>
+                                            <th class="text-end">Credits Used</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="usage_logs" t-as="log">
+                                            <tr>
+                                                <td><small><t t-esc="log.get('timestamp', '')[:19].replace('T', ' ')"/></small></td>
+                                                <td><t t-esc="log.get('model', '')"/></td>
+                                                <td class="text-end"><t t-esc="'{:,}'.format(log.get('input_tokens', 0))"/></td>
+                                                <td class="text-end"><t t-esc="'{:,}'.format(log.get('output_tokens', 0))"/></td>
+                                                <td class="text-end"><t t-esc="'{:,}'.format(log.get('total_tokens', 0))"/></td>
+                                                <td class="text-end"><t t-esc="'{:.4f}'.format(log.get('credits_used', 0))"/></td>
+                                                <td>
+                                                    <t t-if="log.get('status') == 'success'">
+                                                        <span class="badge bg-success">Success</span>
+                                                    </t>
+                                                    <t t-else="">
+                                                        <span class="badge bg-danger"><t t-esc="log.get('status', 'error')"/></span>
+                                                    </t>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </t>
+                        <t t-else="">
+                            <p class="text-muted text-center py-4">No API requests yet. Start using your API key to see usage logs here.</p>
+                        </t>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <a href="/my/api" class="btn btn-secondary">
+                        <i class="fa fa-arrow-left"></i> Back to Dashboard
+                    </a>
+                    <a href="/shop" class="btn btn-primary">
+                        <i class="fa fa-plus"></i> Add More Credits
+                    </a>
+                </div>
+            </div>
+
+            <script>
+                function copyApiKey() {
+                    const key = document.getElementById('apiKeyDisplay').innerText.trim();
+                    navigator.clipboard.writeText(key).then(() => {
+                        alert('API Key copied to clipboard!');
+                    });
+                }
+            </script>
+        </t>
+    </template>
+</odoo>

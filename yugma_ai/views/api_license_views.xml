@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- API License Tree View -->
+    <record id="view_api_license_tree" model="ir.ui.view">
+        <field name="name">yugma.api.license.tree</field>
+        <field name="model">yugma.api.license</field>
+        <field name="arch" type="xml">
+            <list string="API Licenses">
+                <field name="partner_id"/>
+                <field name="name" optional="show"/>
+                <field name="license_key"/>
+                <field name="is_active"/>
+                <field name="credit_balance" sum="Total Credits"/>
+                <field name="total_requests" sum="Total Requests"/>
+                <field name="last_used"/>
+                <field name="fastapi_synced"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- API License Form View -->
+    <record id="view_api_license_form" model="ir.ui.view">
+        <field name="name">yugma.api.license.form</field>
+        <field name="model">yugma.api.license</field>
+        <field name="arch" type="xml">
+            <form string="API License">
+                <header>
+                    <button name="action_sync_usage_from_fastapi" type="object" 
+                            string="Sync Usage" class="btn-secondary" icon="fa-refresh"/>
+                    <button name="action_regenerate_key" type="object" 
+                            string="Regenerate Key" class="btn-warning" icon="fa-key"
+                            confirm="This will invalidate the current API key. Continue?"/>
+                    <button name="action_add_credits" type="object" 
+                            string="Add Credits" class="btn-success" icon="fa-plus"/>
+                    <field name="is_active" widget="boolean_toggle"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button type="object" class="oe_stat_button" icon="fa-line-chart"
+                                name="action_sync_usage_from_fastapi">
+                            <field name="total_requests" string="Requests" widget="statinfo"/>
+                        </button>
+                    </div>
+                    <group>
+                        <group string="Customer">
+                            <field name="partner_id"/>
+                            <field name="name" placeholder="e.g., Production, Testing, Mobile App"/>
+                            <field name="license_key" readonly="1"/>
+                            <field name="expiry_date"/>
+                        </group>
+                        <group string="Credits">
+                            <field name="credit_balance"/>
+                            <field name="total_credits_purchased" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Rate Limits">
+                            <field name="max_requests_per_minute"/>
+                            <field name="max_requests_per_day"/>
+                        </group>
+                        <group string="Usage Stats (Synced)">
+                            <field name="total_input_tokens" readonly="1"/>
+                            <field name="total_output_tokens" readonly="1"/>
+                            <field name="last_used" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Financials (Synced)">
+                            <field name="total_our_cost" readonly="1" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                            <field name="total_customer_charge" readonly="1" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                            <field name="total_profit" readonly="1" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                        </group>
+                    <group string="FastAPI Integration">
+                        <field name="fastapi_license_id" readonly="1"/>
+                        <field name="fastapi_synced" readonly="1"/>
+                    </group>
+                    </group>
+                    <notebook>
+                        <page string="Notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- API License Search View -->
+    <record id="view_api_license_search" model="ir.ui.view">
+        <field name="name">yugma.api.license.search</field>
+        <field name="model">yugma.api.license</field>
+        <field name="arch" type="xml">
+            <search string="Search Licenses">
+                <field name="partner_id"/>
+                <field name="license_key"/>
+                <filter name="active" string="Active" domain="[('is_active', '=', True)]"/>
+                <filter name="inactive" string="Inactive" domain="[('is_active', '=', False)]"/>
+                <group>
+                    <filter name="group_partner" string="Customer" context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- API License Action -->
+    <record id="action_api_license" model="ir.actions.act_window">
+        <field name="name">API Licenses</field>
+        <field name="res_model">yugma.api.license</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_active': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first API License
+            </p>
+            <p>
+                API licenses allow customers to access Yugma AI APIs.
+            </p>
+        </field>
+    </record>
+
+    <!-- Usage Summary Tree View -->
+    <record id="view_usage_summary_tree" model="ir.ui.view">
+        <field name="name">yugma.api.usage.summary.tree</field>
+        <field name="model">yugma.api.usage.summary</field>
+        <field name="arch" type="xml">
+            <list string="Usage Summary">
+                <field name="date"/>
+                <field name="partner_id"/>
+                <field name="license_id"/>
+                <field name="total_requests" sum="Total"/>
+                <field name="total_input_tokens" sum="Total"/>
+                <field name="total_output_tokens" sum="Total"/>
+                <field name="total_cost" sum="Total"/>
+                <field name="total_revenue" sum="Total"/>
+                <field name="total_profit" sum="Total"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Usage Summary Action -->
+    <record id="action_usage_summary" model="ir.actions.act_window">
+        <field name="name">Usage Summary</field>
+        <field name="res_model">yugma.api.usage.summary</field>
+        <field name="view_mode">list,pivot,graph</field>
+    </record>
+
+    <!-- Usage Logs Tree View (Per-Request) -->
+    <record id="view_usage_logs_tree" model="ir.ui.view">
+        <field name="name">yugma.api.usage.tree</field>
+        <field name="model">yugma.api.usage</field>
+        <field name="arch" type="xml">
+            <list string="Usage Logs">
+                <field name="timestamp"/>
+                <field name="partner_id"/>
+                <field name="license_id"/>
+                <field name="model_used"/>
+                <field name="input_tokens" sum="Total"/>
+                <field name="output_tokens" sum="Total"/>
+                <field name="total_tokens" sum="Total"/>
+                <field name="cost" sum="Total" optional="hide"/>
+                <field name="credits_used" sum="Total"/>
+                <field name="revenue" sum="Total" optional="hide"/>
+                <field name="profit" sum="Total" optional="hide"/>
+                <field name="response_time_ms" string="Response (ms)"/>
+                <field name="status"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Usage Logs Search View -->
+    <record id="view_usage_logs_search" model="ir.ui.view">
+        <field name="name">yugma.api.usage.search</field>
+        <field name="model">yugma.api.usage</field>
+        <field name="arch" type="xml">
+            <search string="Search Usage Logs">
+                <field name="partner_id"/>
+                <field name="license_id"/>
+                <field name="model_used"/>
+                <filter name="today" string="Today" domain="[('timestamp', '>=', (context_today()).strftime('%Y-%m-%d'))]"/>
+                <filter name="success" string="Success" domain="[('status', '=', 'success')]"/>
+                <filter name="error" string="Errors" domain="[('status', '=', 'error')]"/>
+                <separator/>
+                <group>
+                    <filter name="group_partner" string="Customer" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_license" string="License" context="{'group_by': 'license_id'}"/>
+                    <filter name="group_date" string="Date" context="{'group_by': 'timestamp:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Usage Logs Action -->
+    <record id="action_usage_logs" model="ir.actions.act_window">
+        <field name="name">Usage Logs</field>
+        <field name="res_model">yugma.api.usage</field>
+        <field name="view_mode">list,pivot,graph</field>
+        <field name="context">{'search_default_today': 1}</field>
+    </record>
+
+    <!-- Add Credits Wizard Form View -->
+    <record id="view_api_license_add_credits_wizard_form" model="ir.ui.view">
+        <field name="name">yugma.api.license.add.credits.wizard.form</field>
+        <field name="model">yugma.api.license.add.credits.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Add Credits">
+                <group>
+                    <field name="license_id" readonly="1"/>
+                    <field name="credits_to_add"/>
+                    <field name="reason"/>
+                </group>
+                <footer>
+                    <button name="action_add_credits" type="object" string="Add Credits" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
